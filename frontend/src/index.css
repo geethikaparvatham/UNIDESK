@@ -4356,3 +4356,13 @@ video {
   border-color: #C7D2FE;
   box-shadow: 0 14px 32px -10px rgba(37, 99, 235, 0.16);
 }
+
+/* Keep section anchor scroll offset clear of fixed public navbar */
+#home,
+#about,
+#categories,
+#how-it-works,
+#features,
+#contact {
+  scroll-margin-top: 78px;
+}

@@ -99,10 +99,16 @@ export function PublicNavbar() {
 
   return (
     <header
-      className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80"
-      style={{ boxShadow: '0 2px 14px rgba(15, 23, 42, 0.06)' }}
+      className="fixed top-0 inset-x-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80"
+      style={{
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        right: 0,
+        boxShadow: '0 2px 14px rgba(15, 23, 42, 0.06)',
+      }}
     >
-      <div className="portal-container flex items-center justify-between gap-4 py-3" style={{ minHeight: '78px' }}>
+      <div className="portal-container flex items-center justify-between gap-4" style={{ height: '78px' }}>
         {/* Left: University Logo + UniDesk Branding */}
         <Link
           to="/"
@@ -269,7 +275,10 @@ export function PublicNavbar() {
 
       {/* Responsive Mobile / Tablet Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden w-full border-t border-slate-200 bg-white px-5 py-5 shadow-elevated animate-fade-in">
+        <div
+          className="lg:hidden w-full border-t border-slate-200 bg-white px-5 py-5 shadow-elevated animate-fade-in"
+          style={{ maxHeight: 'calc(100vh - 78px)', overflowY: 'auto' }}
+        >
           <nav aria-label="Mobile navigation" className="grid gap-1 text-[16px] font-semibold pb-4 border-b border-slate-100">
             {NAV_LINKS.map((item) => (
               <button
