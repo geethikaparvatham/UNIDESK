@@ -13,14 +13,12 @@ import {
   Send,
   ShieldAlert,
   FileText,
-  FileDown,
   Camera,
   ShieldCheck,
   ZoomIn,
   RotateCcw,
   MessageSquare,
 } from 'lucide-react';
-import { openComplaintPdf } from '../../utils/api.js';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useData } from '../../context/DataContext.jsx';
 import { useToast } from '../../context/ToastContext.jsx';
@@ -181,14 +179,6 @@ export function ComplaintDetailPage() {
     toast.info('Priority updated', `${complaint.id} changed to ${nextPriority} priority.`);
   };
 
-  const handleOpenPdf = async (download = false) => {
-    try {
-      await openComplaintPdf(complaint.id, { download });
-    } catch (err) {
-      toast.error('PDF unavailable', err.message || 'Could not open complaint PDF.');
-    }
-  };
-
   return (
     <div className="space-y-6 animate-fade-in">
       {/* Top Action Bar */}
@@ -203,24 +193,6 @@ export function ComplaintDetailPage() {
         </button>
 
         <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => handleOpenPdf(false)}
-            className="btn-primary py-2 px-4 text-sm"
-          >
-            <FileText className="h-4 w-4" />
-            View PDF
-          </button>
-
-          <button
-            type="button"
-            onClick={() => handleOpenPdf(true)}
-            className="btn-secondary py-2 px-4 text-sm"
-          >
-            <FileDown className="h-4 w-4" />
-            Download PDF
-          </button>
-
           <button
             type="button"
             onClick={() => window.print()}

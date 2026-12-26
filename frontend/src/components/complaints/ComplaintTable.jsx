@@ -15,9 +15,7 @@ import {
   ShieldCheck,
   Calendar,
   Building2,
-  FileText,
 } from 'lucide-react';
-import { openComplaintPdf } from '../../utils/api.js';
 import {
   COMPLAINT_PRIORITIES,
   COMPLAINT_SECTORS,
@@ -609,21 +607,6 @@ export function ComplaintTable({
                               <RefreshCw className="h-4 w-4" />
                             </button>
                           )}
-                          <button
-                            type="button"
-                            onClick={async () => {
-                              try {
-                                await openComplaintPdf(c.id, { download: false });
-                              } catch (err) {
-                                toast.error('PDF error', err.message);
-                              }
-                            }}
-                            className="inline-flex items-center gap-1 rounded-lg border border-[#C7D2FE] bg-[#EEF2FF] px-2.5 py-1.5 text-xs font-semibold text-[#3730A3] transition-colors hover:bg-[#E0E7FF]"
-                            title="View Auto-Generated Complaint PDF"
-                          >
-                            <FileText className="h-3.5 w-3.5" />
-                            PDF
-                          </button>
                           <Link
                             to={`${detailBasePath}/${c.id}`}
                             className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-navy-200 hover:bg-navy-50 hover:text-navy-900"
