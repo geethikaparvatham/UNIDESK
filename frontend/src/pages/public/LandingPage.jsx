@@ -600,7 +600,7 @@ export function LandingPage() {
             </p>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-6 sm:grid-cols-2 max-w-4xl mx-auto">
             {WHY_CHOOSE_ITEMS.map((item) => {
               const Icon = item.icon;
               return (
@@ -633,7 +633,7 @@ export function LandingPage() {
           <div
             className="mx-auto rounded-2xl"
             style={{
-              maxWidth: '680px',
+              maxWidth: '760px',
               padding: '18px 24px',
               background: 'linear-gradient(120deg, #EEF2FF 0%, #F5F3FF 100%)',
               border: '1px solid #C7D2FE',
@@ -641,15 +641,15 @@ export function LandingPage() {
               boxShadow: '0 8px 22px -12px rgba(79, 70, 229, 0.2)',
             }}
           >
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-              <div className="space-y-0.5">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="space-y-0.5 text-left">
                 <h2
                   className="font-display font-bold tracking-tight text-[#111827] leading-snug"
                   style={{ fontSize: '18px' }}
                 >
                   Have an Issue? We Are Here to Help.
                 </h2>
-                <p className="text-[13.5px] text-[#475569] leading-relaxed">
+                <p className="text-[14px] text-[#475569] leading-relaxed">
                   Share your concerns through UniDesk and follow the progress until resolution.
                 </p>
               </div>
