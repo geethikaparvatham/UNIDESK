@@ -20,14 +20,23 @@ export async function getStaffProfile(req, res) {
   return res.json({ staff: req.user });
 }
 
-// All complaints visible across staff portals — submitter identity is strictly omitted.
-export async function getAssignedComplaints(_req, res, next) {
+// Unassigned complaints go to all staff portals; specifically addressed complaints go only to that staff member.
+// Submitter identity is strictly omitted.
+export async function getAssignedComplaints(req, res, next) {
   try {
+    const filter = {
+      $or: [
+        { assignedStaff: null },
+        { assignedStaff: { $exists: false } },
+        { assignedStaff: req.user._id },
+      ],
+    };
+
     const [academic, nonAcademic] = await Promise.all([
-      AcademicComplaint.find({})
+      AcademicComplaint.find(filter)
         .populate('assignedStaff', 'staffId name department designation')
         .sort({ createdAt: -1 }),
-      NonAcademicComplaint.find({})
+      NonAcademicComplaint.find(filter)
         .populate('assignedStaff', 'staffId name department designation')
         .sort({ createdAt: -1 }),
     ]);

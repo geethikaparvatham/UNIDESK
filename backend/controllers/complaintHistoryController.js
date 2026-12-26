@@ -51,7 +51,10 @@ export async function getComplaintHistory(req, res, next) {
     const isOwner =
       complaint.submittedBy?.userId?.toString() === req.user._id.toString() &&
       complaint.submittedBy?.role === req.userRole;
-    if (req.userRole !== 'admin' && req.userRole !== 'staff' && !isOwner) {
+    const isAuthorizedStaff =
+      req.userRole === 'staff' &&
+      (!complaint.assignedStaff || complaint.assignedStaff.toString() === req.user._id.toString());
+    if (req.userRole !== 'admin' && !isAuthorizedStaff && !isOwner) {
       return res.status(403).json({ message: 'You are not authorized to view this history.' });
     }
 

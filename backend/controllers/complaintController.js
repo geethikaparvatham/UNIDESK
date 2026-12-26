@@ -26,6 +26,12 @@ function getAllowedCategories(sector) {
   return sector === 'Academic' ? ACADEMIC_CATEGORIES : NON_ACADEMIC_CATEGORIES;
 }
 
+function canStaffAccessComplaint(complaint, staffUserId) {
+  if (!complaint.assignedStaff) return true;
+  const assignedId = complaint.assignedStaff._id || complaint.assignedStaff;
+  return assignedId.toString() === staffUserId.toString();
+}
+
 async function findWithPrivateOwner(complaintId) {
   const code = String(complaintId || '').trim().toUpperCase();
   const isAcademic = code.startsWith('UDK-ACAD-');
@@ -396,6 +402,12 @@ export async function sendFormalMessageToComplaint(req, res, next) {
     if (!complaint) {
       return res.status(404).json({ success: false, message: 'Complaint not found.' });
     }
+    if (req.userRole === 'staff' && !canStaffAccessComplaint(complaint, req.user._id)) {
+      return res.status(403).json({
+        success: false,
+        message: 'This complaint is assigned to another staff member.',
+      });
+    }
 
     const entry = await recordComplaintHistory({
       complaintId: complaint.complaintId,
@@ -439,7 +451,9 @@ export async function getComplaintById(req, res, next) {
     const isOwner =
       complaint.submittedBy?.userId?.toString() === req.user._id.toString() &&
       complaint.submittedBy?.role === req.userRole;
-    if (req.userRole === 'admin' || req.userRole === 'staff' || isOwner) {
+    const isAuthorizedStaff =
+      req.userRole === 'staff' && canStaffAccessComplaint(complaint, req.user._id);
+    if (req.userRole === 'admin' || isAuthorizedStaff || isOwner) {
       return res.status(200).json({
         success: true,
         complaint: complaint.toAnonymousJSON(),
@@ -466,7 +480,9 @@ export async function streamComplaintFile(req, res, next) {
     const isOwner =
       complaint.submittedBy?.userId?.toString() === req.user._id.toString() &&
       complaint.submittedBy?.role === req.userRole;
-    if (req.userRole !== 'admin' && req.userRole !== 'staff' && !isOwner) {
+    const isAuthorizedStaff =
+      req.userRole === 'staff' && canStaffAccessComplaint(complaint, req.user._id);
+    if (req.userRole !== 'admin' && !isAuthorizedStaff && !isOwner) {
       return res.status(403).json({
         success: false,
         message: 'You are not authorized to access this file.',
