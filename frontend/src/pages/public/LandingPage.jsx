@@ -672,24 +672,24 @@ export function LandingPage() {
       >
         <div className="portal-container">
           <div
-            className="grid gap-6 lg:grid-cols-2 items-start"
-            style={{ maxWidth: '940px', marginLeft: 'auto', marginRight: 'auto' }}
+            className="grid gap-8 lg:grid-cols-2 items-start"
+            style={{ maxWidth: '1120px', marginLeft: 'auto', marginRight: 'auto' }}
           >
-            <div className="space-y-4">
+            <div className="space-y-5">
               <div>
                 <p className="text-[12px] font-bold uppercase tracking-wider text-[#4F46E5] mb-1.5">
                   Support Desk
                 </p>
-                <h2 className="font-display text-[28px] sm:text-[32px] font-extrabold tracking-tight text-[#111827] leading-tight">
+                <h2 className="font-display text-[30px] sm:text-[34px] font-extrabold tracking-tight text-[#111827] leading-tight">
                   Contact Us
                 </h2>
-                <p className="mt-2 text-[14px] sm:text-[15px] text-[#475569] leading-relaxed">
+                <p className="mt-2 text-[15px] sm:text-[16px] text-[#475569] leading-relaxed">
                   Need assistance submitting a complaint or checking your account? Reach out to the
                   Student Complaint Cell directly.
                 </p>
               </div>
 
-              <div className="space-y-2.5">
+              <div className="space-y-3">
                 {[
                   {
                     icon: MapPin,
@@ -704,20 +704,20 @@ export function LandingPage() {
                   return (
                     <div
                       key={row.label}
-                      className="flex items-start gap-3 rounded-xl border border-[#E2E8F8] bg-white shadow-sm"
-                      style={{ padding: '12px 14px' }}
+                      className="flex items-start gap-3.5 rounded-xl border border-[#E2E8F8] bg-white shadow-sm"
+                      style={{ padding: '15px 18px' }}
                     >
                       <div
-                        className="flex shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#2563EB] to-[#7C3AED] text-white"
-                        style={{ width: '36px', height: '36px' }}
+                        className="flex shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#2563EB] to-[#7C3AED] text-white"
+                        style={{ width: '40px', height: '40px' }}
                       >
-                        <Icon className="h-4 w-4" />
+                        <Icon className="h-5 w-5" />
                       </div>
                       <div className="min-w-0">
                         <p className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
                           {row.label}
                         </p>
-                        <p className="text-[14px] font-medium text-[#111827] mt-0.5 leading-snug">
+                        <p className="text-[15px] font-medium text-[#111827] mt-0.5 leading-snug">
                           {row.val}
                         </p>
                       </div>
@@ -729,8 +729,8 @@ export function LandingPage() {
 
             <form
               onSubmit={handleInquirySubmit}
-              className="rounded-2xl border border-[#E2E8F8] bg-white shadow-sm space-y-3.5"
-              style={{ padding: '22px' }}
+              className="rounded-2xl border border-[#E2E8F8] bg-white shadow-sm space-y-4"
+              style={{ padding: '28px' }}
             >
               <div>
                 <h3 className="font-display text-[22px] font-bold text-[#111827]">
@@ -795,7 +795,7 @@ export function LandingPage() {
                 </label>
                 <textarea
                   id="contact-message"
-                  rows={3}
+                  rows={4}
                   value={inquiry.message}
                   onChange={(e) => setInquiry((p) => ({ ...p, message: e.target.value }))}
                   placeholder="How can our support cell assist you?"
