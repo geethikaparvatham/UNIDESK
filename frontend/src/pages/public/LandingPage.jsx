@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   ShieldCheck,
-  Lock,
   Eye,
   BookOpen,
   Building2,
@@ -26,9 +25,7 @@ import {
   Sparkles,
   SearchCheck,
   LogIn,
-  Layers,
   CheckCircle2,
-  BellRing,
 } from 'lucide-react';
 import { useData } from '../../context/DataContext.jsx';
 import { useAuth } from '../../context/AuthContext.jsx';
@@ -91,37 +88,6 @@ const HOW_IT_WORKS_STEPS = [
     title: 'Track Progress',
     desc: 'The original complaint submitter can track the complaint status.',
     icon: SearchCheck,
-    accent: '#2563EB',
-    bg: '#EEF2FF',
-  },
-];
-
-const WHY_CHOOSE_ITEMS = [
-  {
-    title: 'Confidentiality',
-    desc: 'Submitter identity is hidden from Admin and Staff application views.',
-    icon: Lock,
-    accent: '#2563EB',
-    bg: '#EEF2FF',
-  },
-  {
-    title: 'Time-Based Tracking',
-    desc: 'Complaints have defined due dates.',
-    icon: Clock,
-    accent: '#4F46E5',
-    bg: '#EEF2FF',
-  },
-  {
-    title: 'Status Updates',
-    desc: 'Users can track complaint progress.',
-    icon: BellRing,
-    accent: '#7C3AED',
-    bg: '#F3E8FF',
-  },
-  {
-    title: 'Organized Management',
-    desc: 'Complaints are assigned to responsible staff members.',
-    icon: Layers,
     accent: '#2563EB',
     bg: '#EEF2FF',
   },
@@ -582,52 +548,7 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* 5. WHY CHOOSE UNIDESK? */}
-      <section
-        id="features"
-        className="w-full border-b border-[#E2E8F8] bg-[#F5F7FF] py-16 sm:py-24"
-      >
-        <div className="portal-container">
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <p className="text-[13px] font-bold uppercase tracking-wider text-[#4F46E5] mb-2">
-              Platform Strengths
-            </p>
-            <h2 className="font-display text-[32px] sm:text-[40px] font-extrabold tracking-tight text-[#111827] leading-tight">
-              Why Choose UniDesk?
-            </h2>
-            <p className="mt-3 text-[17px] text-[#475569]">
-              Built for secure, transparent, and accountable campus complaint resolution.
-            </p>
-          </div>
-
-          <div className="grid gap-6 sm:grid-cols-2 max-w-4xl mx-auto">
-            {WHY_CHOOSE_ITEMS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.title}
-                  className="unidesk-card-hover rounded-2xl border border-[#E2E8F8] bg-white p-7 shadow-sm"
-                >
-                  <div
-                    className="flex h-12 w-12 items-center justify-center rounded-xl mb-5"
-                    style={{ backgroundColor: item.bg, color: item.accent }}
-                  >
-                    <Icon className="h-6 w-6" />
-                  </div>
-                  <h3 className="font-display text-[20px] font-bold text-[#111827] leading-snug">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2.5 text-[15px] sm:text-[16px] leading-relaxed text-[#475569]">
-                    {item.desc}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 6. CALL-TO-ACTION STRIP (Compact & Subtle) */}
+      {/* 5. CALL-TO-ACTION STRIP (Compact & Subtle) */}
       <section className="w-full bg-white py-8 sm:py-10">
         <div className="portal-container">
           <div
@@ -665,7 +586,7 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* 7. CONTACT SECTION */}
+      {/* 6. CONTACT SECTION */}
       <section
         id="contact"
         className="w-full border-t border-[#E2E8F8] bg-[#F8FAFF] py-14 sm:py-20"
