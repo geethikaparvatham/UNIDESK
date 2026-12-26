@@ -627,32 +627,35 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* 6. CALL-TO-ACTION BANNER (Compact) */}
-      <section className="w-full bg-white py-10 sm:py-12">
+      {/* 6. CALL-TO-ACTION STRIP (Compact & Subtle) */}
+      <section className="w-full bg-white py-8 sm:py-10">
         <div className="portal-container">
           <div
-            className="relative overflow-hidden rounded-2xl text-white max-w-4xl mx-auto"
+            className="mx-auto rounded-2xl"
             style={{
-              background: 'linear-gradient(120deg, #1D4ED8 0%, #4F46E5 55%, #7C3AED 100%)',
-              boxShadow: '0 14px 34px -12px rgba(79, 70, 229, 0.32)',
-              padding: 'clamp(1.5rem, 2.5vw, 2rem) clamp(1.5rem, 3vw, 2.5rem)',
+              maxWidth: '680px',
+              padding: '18px 24px',
+              background: 'linear-gradient(120deg, #EEF2FF 0%, #F5F3FF 100%)',
+              border: '1px solid #C7D2FE',
+              borderLeft: '4px solid #4F46E5',
+              boxShadow: '0 8px 22px -12px rgba(79, 70, 229, 0.2)',
             }}
           >
-            <div className="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left">
-              <div className="space-y-1.5">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+              <div className="space-y-0.5">
                 <h2
-                  className="font-display font-extrabold tracking-tight leading-tight"
-                  style={{ fontSize: 'clamp(1.3rem, 2.1vw, 1.65rem)' }}
+                  className="font-display font-bold tracking-tight text-[#111827] leading-snug"
+                  style={{ fontSize: '18px' }}
                 >
                   Have an Issue? We Are Here to Help.
                 </h2>
-                <p className="text-[14px] sm:text-[15px] leading-relaxed" style={{ color: '#E0E7FF' }}>
+                <p className="text-[13.5px] text-[#475569] leading-relaxed">
                   Share your concerns through UniDesk and follow the progress until resolution.
                 </p>
               </div>
               <Link
                 to={getStartedPath}
-                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-6 py-2.5 text-[15px] font-bold text-[#3730A3] shadow-md transition-all hover:bg-[#F5F7FF] whitespace-nowrap"
+                className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#7C3AED] px-5 py-2 text-[14px] font-semibold text-white shadow-sm transition-all hover:from-[#1D4ED8] hover:to-[#6D28D9] whitespace-nowrap"
               >
                 Get Started
                 <ArrowRight className="h-4 w-4" />
