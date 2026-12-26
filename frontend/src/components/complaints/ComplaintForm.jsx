@@ -333,21 +333,16 @@ export function ComplaintForm() {
 
         {/* Concerned Faculty / Staff (Optional Single Select) */}
         <div className="rounded-2xl border border-[#C7D2FE] bg-gradient-to-br from-[#F5F7FF] to-[#F8F5FF] p-6 space-y-3.5">
-          <div className="flex items-start gap-3">
+          <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white border border-[#C7D2FE] text-[#2563EB] shadow-sm">
               <UserCheck className="h-5 w-5" />
             </div>
-            <div>
-              <label htmlFor="complaint-faculty" className="label-text mb-0 text-[#111827]">
-                {form.sector === 'Academic'
-                  ? 'Select Concerned Faculty Member'
-                  : 'Select Concerned Staff Member'}{' '}
-                <span className="text-slate-500 font-medium">(Optional)</span>
-              </label>
-              <p className="text-[15px] sm:text-[16px] text-[#475569] mt-0.5 leading-relaxed">
-                Select a specific {form.sector === 'Academic' ? 'faculty' : 'staff'} member to handle your complaint directly, or leave this blank to send it to the concerned department queue. Your identity stays completely anonymous.
-              </p>
-            </div>
+            <label htmlFor="complaint-faculty" className="label-text mb-0 text-[#111827]">
+              {form.sector === 'Academic'
+                ? 'Select Concerned Faculty Member'
+                : 'Select Concerned Staff Member'}{' '}
+              <span className="text-slate-500 font-medium">(Optional)</span>
+            </label>
           </div>
           <select
             id="complaint-faculty"
@@ -370,12 +365,6 @@ export function ComplaintForm() {
           {errors.facultyId && (
             <p className="text-[15px] font-semibold text-rose-600">{errors.facultyId}</p>
           )}
-          <div className="flex items-center gap-2 text-[15px] font-semibold text-[#3730A3]">
-            <ShieldCheck className="h-5 w-5 shrink-0 text-[#2563EB]" />
-            Anonymous submission · Assigned directly to your chosen{' '}
-            {form.sector === 'Academic' ? 'faculty' : 'staff'} member, or routed to the{' '}
-            {form.sector.toLowerCase()} queue if left blank.
-          </div>
         </div>
 
         {/* Title */}
