@@ -668,25 +668,25 @@ export function LandingPage() {
       {/* 7. CONTACT SECTION */}
       <section
         id="contact"
-        className="w-full border-t border-[#E2E8F8] bg-[#F8FAFF] py-16 sm:py-24"
+        className="w-full border-t border-[#E2E8F8] bg-[#F8FAFF] py-14 sm:py-20"
       >
         <div className="portal-container">
-          <div className="grid gap-12 lg:grid-cols-2 items-start">
-            <div className="space-y-6">
+          <div className="grid gap-8 lg:grid-cols-2 items-start max-w-5xl mx-auto">
+            <div className="space-y-5">
               <div>
                 <p className="text-[13px] font-bold uppercase tracking-wider text-[#4F46E5] mb-2">
                   Support Desk
                 </p>
-                <h2 className="font-display text-[32px] sm:text-[40px] font-extrabold tracking-tight text-[#111827] leading-tight">
+                <h2 className="font-display text-[32px] sm:text-[36px] font-extrabold tracking-tight text-[#111827] leading-tight">
                   Contact Us
                 </h2>
-                <p className="mt-3 text-[17px] text-[#475569] leading-relaxed">
+                <p className="mt-2.5 text-[15px] sm:text-[16px] text-[#475569] leading-relaxed">
                   Need assistance submitting a complaint or checking your account? Reach out to the
                   Student Complaint Cell directly.
                 </p>
               </div>
 
-              <div className="space-y-3.5">
+              <div className="space-y-3">
                 {[
                   {
                     icon: MapPin,
@@ -701,16 +701,16 @@ export function LandingPage() {
                   return (
                     <div
                       key={row.label}
-                      className="flex items-start gap-4 rounded-2xl border border-[#E2E8F8] bg-white p-5 shadow-sm"
+                      className="flex items-start gap-3.5 rounded-2xl border border-[#E2E8F8] bg-white p-4 shadow-sm"
                     >
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#2563EB] to-[#7C3AED] text-white">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#2563EB] to-[#7C3AED] text-white">
                         <Icon className="h-5 w-5" />
                       </div>
                       <div className="min-w-0">
-                        <p className="text-[12px] font-bold uppercase tracking-wider text-[#64748B]">
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
                           {row.label}
                         </p>
-                        <p className="text-[15px] sm:text-[16px] font-medium text-[#111827] mt-0.5 leading-snug">
+                        <p className="text-[14px] sm:text-[15px] font-medium text-[#111827] mt-0.5 leading-snug">
                           {row.val}
                         </p>
                       </div>
@@ -722,7 +722,7 @@ export function LandingPage() {
 
             <form
               onSubmit={handleInquirySubmit}
-              className="rounded-2xl border border-[#E2E8F8] bg-white p-7 sm:p-9 shadow-sm space-y-5"
+              className="rounded-2xl border border-[#E2E8F8] bg-white p-6 shadow-sm space-y-4"
             >
               <div>
                 <h3 className="font-display text-[22px] font-bold text-[#111827]">
