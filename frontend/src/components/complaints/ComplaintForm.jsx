@@ -13,6 +13,8 @@ import {
   ShieldCheck,
   UserCheck,
   Camera,
+  Clock,
+  Paperclip,
 } from 'lucide-react';
 import { CameraCaptureModal } from '../ui/CameraCaptureModal.jsx';
 import {
@@ -23,7 +25,7 @@ import {
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useData } from '../../context/DataContext.jsx';
 import { useToast } from '../../context/ToastContext.jsx';
-import { ConfirmDialog } from '../ui/Modal.jsx';
+import { ConfirmDialog, Modal } from '../ui/Modal.jsx';
 import { formatFileSize } from '../../utils/formatters.js';
 
 const MAX_DESC_CHARS = 1000;
@@ -32,7 +34,7 @@ const MAX_FILE_BYTES = 5 * 1024 * 1024; // 5 MB (matches Multer limit)
 
 export function ComplaintForm() {
   const { currentUser } = useAuth();
-  const { createComplaint, facultyList } = useData();
+  const { createComplaint, facultyList, settings } = useData();
   const { toast } = useToast();
   const fileInputRef = useRef(null);
   const nativeCameraRef = useRef(null);
@@ -54,6 +56,8 @@ export function ComplaintForm() {
   const [errors, setErrors] = useState({});
   const [clearConfirmOpen, setClearConfirmOpen] = useState(false);
   const [cameraModalOpen, setCameraModalOpen] = useState(false);
+  const [guidelinesModalOpen, setGuidelinesModalOpen] = useState(false);
+  const [agreedGuidelines, setAgreedGuidelines] = useState(false);
   const [submittedComplaint, setSubmittedComplaint] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -167,15 +171,24 @@ export function ComplaintForm() {
     return Object.keys(next).length === 0;
   };
 
-  const handleSubmit = async (e) => {
+  // First show Submission Guidelines popup with required agreement checkbox
+  const handleSubmit = (e) => {
     e.preventDefault();
     if (!validate()) {
       toast.error('Please review the form', 'Some fields need attention before submitting.');
       return;
     }
+    setAgreedGuidelines(false);
+    setGuidelinesModalOpen(true);
+  };
+
+  const handleConfirmedSubmit = async () => {
+    if (!agreedGuidelines || isSubmitting) return;
     setIsSubmitting(true);
     try {
       const created = await createComplaint({ ...form, file: attachmentFile }, currentUser);
+      setGuidelinesModalOpen(false);
+      setAgreedGuidelines(false);
       setSubmittedComplaint(created);
       toast.success('Submission received.');
     } catch (err) {
@@ -631,6 +644,112 @@ export function ComplaintForm() {
         onCapture={handleCameraCapture}
         onFallbackFile={() => nativeCameraRef.current?.click()}
       />
+
+      {/* Submission Guidelines Confirmation Popup with Required Checkbox */}
+      <Modal
+        open={guidelinesModalOpen}
+        onClose={() => {
+          if (!isSubmitting) setGuidelinesModalOpen(false);
+        }}
+        title="Submission Guidelines"
+        subtitle="Please review and confirm before submitting your complaint."
+        maxWidth="max-w-lg"
+        footer={
+          <>
+            <button
+              type="button"
+              disabled={isSubmitting}
+              onClick={() => setGuidelinesModalOpen(false)}
+              className="btn-secondary"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              disabled={!agreedGuidelines || isSubmitting}
+              onClick={handleConfirmedSubmit}
+              className={
+                agreedGuidelines
+                  ? 'btn-primary min-w-[175px]'
+                  : 'inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-100 px-6 py-3 text-[16px] font-semibold text-slate-400 cursor-not-allowed min-w-[175px]'
+              }
+            >
+              {isSubmitting ? (
+                <>
+                  <span className="h-4 w-4 rounded-full border-2 border-white/30 border-t-white animate-spin" />
+                  Submitting...
+                </>
+              ) : (
+                <>
+                  <Send className="h-4 w-4" />
+                  Confirm & Submit
+                </>
+              )}
+            </button>
+          </>
+        }
+      >
+        <div className="space-y-5">
+          <div className="space-y-4 text-[15px] text-[#475569]">
+            <div className="flex items-start gap-3">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#2563EB]">
+                <Clock className="h-4 w-4" />
+              </div>
+              <div>
+                <p className="font-bold text-[15px] text-[#111827]">Direct Faculty Review</p>
+                <p className="mt-0.5 leading-relaxed">
+                  Sent directly to the concerned faculty or staff queue for prompt review.
+                </p>
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#4F46E5]">
+                <Paperclip className="h-4 w-4" />
+              </div>
+              <div>
+                <p className="font-bold text-[15px] text-[#111827]">Include Clear Evidence</p>
+                <p className="mt-0.5 leading-relaxed">
+                  Attaching evaluated answer rubrics, fee receipts, or facility photos helps resolve issues faster.
+                </p>
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F5F3FF] text-[#7C3AED]">
+                <ShieldCheck className="h-4 w-4" />
+              </div>
+              <div>
+                <p className="font-bold text-[15px] text-[#111827]">100% Anonymous</p>
+                <p className="mt-0.5 leading-relaxed">
+                  Your name, Registration ID, and email are never revealed to the faculty or staff receiving your message.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-[#C7D2FE] bg-gradient-to-br from-[#EEF2FF] to-[#F5F3FF] p-4">
+            <p className="font-display text-[15px] font-bold text-[#111827]">
+              Need Immediate Help?
+            </p>
+            <p className="mt-1 text-[14px] text-[#334155] leading-relaxed">
+              For urgent campus safety or emergency medical concerns, contact the{' '}
+              <strong className="text-[#1D4ED8]">Complaint Helpdesk</strong> directly at{' '}
+              <strong className="text-[#111827]">{settings.supportPhone}</strong>.
+            </p>
+          </div>
+
+          <label className="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              checked={agreedGuidelines}
+              onChange={(e) => setAgreedGuidelines(e.target.checked)}
+              className="mt-1 h-4 w-4 rounded border-slate-300 text-[#2563EB] focus:ring-[#2563EB] shrink-0"
+            />
+            <span className="text-[14px] font-medium text-[#1E293B] leading-relaxed">
+              I have read the Submission Guidelines and confirm that the complaint details are accurate.
+            </span>
+          </label>
+        </div>
+      </Modal>
     </>
   );
 }
