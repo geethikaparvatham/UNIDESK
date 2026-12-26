@@ -6,6 +6,7 @@ import {
   UploadCloud,
   X,
   FileText,
+  Check,
   CheckCircle2,
   ArrowRight,
   RotateCcw,
@@ -604,21 +605,47 @@ export function ComplaintForm() {
         </div>
 
         {/* Terms and Conditions Checkbox (Submit stays hidden until checked) */}
-        <div className="rounded-2xl border border-[#C7D2FE] bg-[#F5F7FF]/70 p-4 sm:p-5">
-          <label className="flex items-start gap-3 cursor-pointer select-none">
+        <div
+          className="rounded-2xl p-4 sm:p-5 transition-all"
+          style={{
+            border: agreedGuidelines ? '2px solid #4F46E5' : '2px solid #CBD5E1',
+            background: agreedGuidelines ? '#F5F7FF' : '#FFFFFF',
+          }}
+        >
+          <label
+            htmlFor="complaint-terms"
+            className="flex items-center gap-3.5 cursor-pointer select-none"
+          >
             <input
               id="complaint-terms"
               type="checkbox"
               checked={agreedGuidelines}
               onChange={(e) => setAgreedGuidelines(e.target.checked)}
-              className="mt-1 h-4 w-4 rounded border-slate-300 text-[#2563EB] focus:ring-[#2563EB] shrink-0"
+              className="sr-only"
             />
-            <span className="text-[15px] text-[#1E293B] leading-relaxed">
+            <span
+              aria-hidden="true"
+              className="flex shrink-0 items-center justify-center transition-all"
+              style={{
+                width: '24px',
+                height: '24px',
+                borderRadius: '6px',
+                border: agreedGuidelines ? '2px solid #4F46E5' : '2px solid #475569',
+                background: agreedGuidelines
+                  ? 'linear-gradient(135deg, #2563EB 0%, #7C3AED 100%)'
+                  : '#FFFFFF',
+                boxShadow: agreedGuidelines ? '0 2px 6px rgba(79, 70, 229, 0.35)' : 'none',
+              }}
+            >
+              {agreedGuidelines && <Check className="h-4 w-4 text-white" strokeWidth={3} />}
+            </span>
+            <span className="text-[15px] sm:text-[16px] font-medium text-[#1E293B] leading-relaxed">
               I agree to the{' '}
               <button
                 type="button"
                 onClick={(e) => {
                   e.preventDefault();
+                  e.stopPropagation();
                   setGuidelinesModalOpen(true);
                 }}
                 className="font-bold text-[#2563EB] hover:text-[#1D4ED8]"
