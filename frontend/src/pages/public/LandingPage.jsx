@@ -349,34 +349,29 @@ export function LandingPage() {
               className="unidesk-card-hover rounded-3xl border border-[#C7D2FE] bg-white overflow-hidden"
               style={{ boxShadow: '0 10px 30px -12px rgba(37, 99, 235, 0.12)' }}
             >
-              <div className="relative overflow-hidden" style={{ aspectRatio: '16 / 9' }}>
+              <div className="overflow-hidden" style={{ aspectRatio: '16 / 9' }}>
                 <img
                   src="/images/category-academic.jpg"
                   alt="University lecture hall for academic complaints"
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover block"
                 />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0"
-                  style={{
-                    background:
-                      'linear-gradient(to top, rgba(30, 58, 138, 0.88) 0%, rgba(30, 58, 138, 0.15) 65%, transparent 100%)',
-                  }}
-                />
-                <div className="absolute inset-x-0 bottom-0 p-6 flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3 text-white">
-                    <span
-                      className="flex h-11 w-11 items-center justify-center rounded-xl shrink-0"
-                      style={{ backgroundColor: '#2563EB' }}
-                    >
-                      <BookOpen className="h-6 w-6" />
-                    </span>
-                    <div>
-                      <h3 className="font-display text-[22px] sm:text-[24px] font-bold leading-tight">
-                        Academic Complaints
-                      </h3>
-                      <p className="text-[13px] text-blue-100">6 sub-categories</p>
-                    </div>
+              </div>
+              <div
+                className="px-6 py-4 flex items-center justify-between gap-3 text-white"
+                style={{ backgroundColor: '#2563EB' }}
+              >
+                <div className="flex items-center gap-3">
+                  <span
+                    className="flex h-10 w-10 items-center justify-center rounded-xl shrink-0"
+                    style={{ backgroundColor: 'rgba(255, 255, 255, 0.18)' }}
+                  >
+                    <BookOpen className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <h3 className="font-display text-[20px] sm:text-[22px] font-bold leading-tight">
+                      Academic Complaints
+                    </h3>
+                    <p className="text-[13px] text-blue-100">6 sub-categories</p>
                   </div>
                 </div>
               </div>
@@ -411,34 +406,29 @@ export function LandingPage() {
               className="unidesk-card-hover rounded-3xl border border-[#DDD6FE] bg-white overflow-hidden"
               style={{ boxShadow: '0 10px 30px -12px rgba(124, 58, 237, 0.12)' }}
             >
-              <div className="relative overflow-hidden" style={{ aspectRatio: '16 / 9' }}>
+              <div className="overflow-hidden" style={{ aspectRatio: '16 / 9' }}>
                 <img
                   src="/images/category-non-academic.jpg"
                   alt="University campus courtyard for non-academic complaints"
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover block"
                 />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0"
-                  style={{
-                    background:
-                      'linear-gradient(to top, rgba(91, 33, 182, 0.88) 0%, rgba(91, 33, 182, 0.15) 65%, transparent 100%)',
-                  }}
-                />
-                <div className="absolute inset-x-0 bottom-0 p-6 flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3 text-white">
-                    <span
-                      className="flex h-11 w-11 items-center justify-center rounded-xl shrink-0"
-                      style={{ backgroundColor: '#7C3AED' }}
-                    >
-                      <Building2 className="h-6 w-6" />
-                    </span>
-                    <div>
-                      <h3 className="font-display text-[22px] sm:text-[24px] font-bold leading-tight">
-                        Non-Academic Complaints
-                      </h3>
-                      <p className="text-[13px] text-purple-100">6 sub-categories</p>
-                    </div>
+              </div>
+              <div
+                className="px-6 py-4 flex items-center justify-between gap-3 text-white"
+                style={{ backgroundColor: '#7C3AED' }}
+              >
+                <div className="flex items-center gap-3">
+                  <span
+                    className="flex h-10 w-10 items-center justify-center rounded-xl shrink-0"
+                    style={{ backgroundColor: 'rgba(255, 255, 255, 0.18)' }}
+                  >
+                    <Building2 className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <h3 className="font-display text-[20px] sm:text-[22px] font-bold leading-tight">
+                      Non-Academic Complaints
+                    </h3>
+                    <p className="text-[13px] text-purple-100">6 sub-categories</p>
                   </div>
                 </div>
               </div>
