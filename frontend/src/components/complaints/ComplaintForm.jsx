@@ -179,19 +179,14 @@ export function ComplaintForm() {
     return Object.keys(next).length === 0;
   };
 
-  // First show Submission Guidelines popup with required agreement checkbox
-  const handleSubmit = (e) => {
+  // Submit only after inline Terms and Conditions checkbox is checked
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!agreedGuidelines || isSubmitting) return;
     if (!validate()) {
       toast.error('Please review the form', 'Some fields need attention before submitting.');
       return;
     }
-    setAgreedGuidelines(false);
-    setGuidelinesModalOpen(true);
-  };
-
-  const handleConfirmedSubmit = async () => {
-    if (!agreedGuidelines || isSubmitting) return;
     setIsSubmitting(true);
     try {
       const created = await createComplaint({ ...form, file: attachmentFile }, currentUser);
@@ -210,8 +205,10 @@ export function ComplaintForm() {
     setForm(initialForm);
     setAttachment(null);
     setAttachmentFile(null);
+    setAgreedGuidelines(false);
     setErrors({});
     if (fileInputRef.current) fileInputRef.current.value = '';
+    if (nativeCameraRef.current) nativeCameraRef.current.value = '';
   };
 
   if (submittedComplaint) {
@@ -606,6 +603,34 @@ export function ComplaintForm() {
           )}
         </div>
 
+        {/* Terms and Conditions Checkbox (Submit stays hidden until checked) */}
+        <div className="rounded-2xl border border-[#C7D2FE] bg-[#F5F7FF]/70 p-4 sm:p-5">
+          <label className="flex items-start gap-3 cursor-pointer select-none">
+            <input
+              id="complaint-terms"
+              type="checkbox"
+              checked={agreedGuidelines}
+              onChange={(e) => setAgreedGuidelines(e.target.checked)}
+              className="mt-1 h-4 w-4 rounded border-slate-300 text-[#2563EB] focus:ring-[#2563EB] shrink-0"
+            />
+            <span className="text-[15px] text-[#1E293B] leading-relaxed">
+              I agree to the{' '}
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setGuidelinesModalOpen(true);
+                }}
+                className="font-bold text-[#2563EB] hover:text-[#1D4ED8]"
+                style={{ textDecoration: 'underline' }}
+              >
+                Terms and Conditions
+              </button>{' '}
+              and confirm that the complaint details provided are accurate.
+            </span>
+          </label>
+        </div>
+
         {/* Actions */}
         <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
           <button
@@ -618,23 +643,25 @@ export function ComplaintForm() {
             Clear Form
           </button>
 
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="btn-primary min-w-[170px]"
-          >
-            {isSubmitting ? (
-              <>
-                <span className="h-4 w-4 rounded-full border-2 border-white/30 border-t-white animate-spin" />
-                Submitting...
-              </>
-            ) : (
-              <>
-                <Send className="h-4 w-4" />
-                Submit Complaint
-              </>
-            )}
-          </button>
+          {agreedGuidelines && (
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="btn-primary min-w-[170px] animate-fade-in"
+            >
+              {isSubmitting ? (
+                <>
+                  <span className="h-4 w-4 rounded-full border-2 border-white/30 border-t-white animate-spin" />
+                  Submitting...
+                </>
+              ) : (
+                <>
+                  <Send className="h-4 w-4" />
+                  Submit Complaint
+                </>
+              )}
+            </button>
+          )}
         </div>
       </form>
 
@@ -658,46 +685,31 @@ export function ComplaintForm() {
         onFallbackFile={() => nativeCameraRef.current?.click()}
       />
 
-      {/* Submission Guidelines Confirmation Popup with Required Checkbox */}
+      {/* Terms and Conditions / Submission Guidelines Modal */}
       <Modal
         open={guidelinesModalOpen}
-        onClose={() => {
-          if (!isSubmitting) setGuidelinesModalOpen(false);
-        }}
-        title="Submission Guidelines"
-        subtitle="Please review and confirm before submitting your complaint."
+        onClose={() => setGuidelinesModalOpen(false)}
+        title="Terms and Conditions"
+        subtitle="Submission guidelines and privacy assurance."
         maxWidth="max-w-lg"
         footer={
           <>
             <button
               type="button"
-              disabled={isSubmitting}
               onClick={() => setGuidelinesModalOpen(false)}
               className="btn-secondary"
             >
-              Cancel
+              Close
             </button>
             <button
               type="button"
-              disabled={!agreedGuidelines || isSubmitting}
-              onClick={handleConfirmedSubmit}
-              className={
-                agreedGuidelines
-                  ? 'btn-primary min-w-[175px]'
-                  : 'inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-100 px-6 py-3 text-[16px] font-semibold text-slate-400 cursor-not-allowed min-w-[175px]'
-              }
+              onClick={() => {
+                setAgreedGuidelines(true);
+                setGuidelinesModalOpen(false);
+              }}
+              className="btn-primary"
             >
-              {isSubmitting ? (
-                <>
-                  <span className="h-4 w-4 rounded-full border-2 border-white/30 border-t-white animate-spin" />
-                  Submitting...
-                </>
-              ) : (
-                <>
-                  <Send className="h-4 w-4" />
-                  Confirm & Submit
-                </>
-              )}
+              I Agree
             </button>
           </>
         }
@@ -709,9 +721,9 @@ export function ComplaintForm() {
                 <Clock className="h-4 w-4" />
               </div>
               <div>
-                <p className="font-bold text-[15px] text-[#111827]">Direct Faculty Review</p>
+                <p className="font-bold text-[15px] text-[#111827]">Direct Faculty / Staff Review</p>
                 <p className="mt-0.5 leading-relaxed">
-                  Sent directly to the concerned faculty or staff queue for prompt review.
+                  Sent directly to your chosen faculty or staff member, or routed to the concerned queue for prompt review.
                 </p>
               </div>
             </div>
@@ -749,18 +761,6 @@ export function ComplaintForm() {
               <strong className="text-[#111827]">{settings.supportPhone}</strong>.
             </p>
           </div>
-
-          <label className="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5 cursor-pointer select-none">
-            <input
-              type="checkbox"
-              checked={agreedGuidelines}
-              onChange={(e) => setAgreedGuidelines(e.target.checked)}
-              className="mt-1 h-4 w-4 rounded border-slate-300 text-[#2563EB] focus:ring-[#2563EB] shrink-0"
-            />
-            <span className="text-[14px] font-medium text-[#1E293B] leading-relaxed">
-              I have read the Submission Guidelines and confirm that the complaint details are accurate.
-            </span>
-          </label>
         </div>
       </Modal>
     </>
