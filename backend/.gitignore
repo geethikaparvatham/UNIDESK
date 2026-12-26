@@ -1,0 +1,8 @@
+node_modules/
+.env
+.env.*
+!.env.example
+uploads/resolutions/*
+!uploads/resolutions/.gitkeep
+*.log
+.DS_Store
