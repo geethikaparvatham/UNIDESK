@@ -155,76 +155,79 @@ export function LandingPage() {
 
   return (
     <div className="w-full bg-white text-[#111827]">
-      {/* 1. FULL-WIDTH HERO SECTION */}
+      {/* 1. HERO SECTION — Pure campus photo on the left, white card on the right */}
       <section
         id="home"
-        className="relative w-full overflow-hidden flex items-center"
-        style={{ minHeight: '580px' }}
+        className="w-full border-b border-[#E2E8F8] bg-[#F5F7FF] py-10 sm:py-14 lg:py-16"
       >
-        {/* Full-width university campus background image — pure, untinted */}
-        <img
-          src="/images/aurora-campus.jpg"
-          alt={`${settings.universityName} campus`}
-          className="absolute inset-0 h-full w-full object-cover"
-          style={{ objectPosition: 'center' }}
-        />
-
-        <div className="portal-container relative z-10 py-14 sm:py-20">
-          <div
-            className="rounded-3xl space-y-5"
-            style={{
-              maxWidth: '580px',
-              padding: 'clamp(1.75rem, 3.5vw, 2.75rem)',
-              backgroundColor: 'rgba(255, 255, 255, 0.88)',
-              border: '1px solid rgba(255, 255, 255, 0.95)',
-              backdropFilter: 'blur(10px)',
-              boxShadow: '0 20px 50px -15px rgba(15, 23, 42, 0.25)',
-            }}
-          >
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#C7D2FE] bg-white px-4 py-1.5 text-[13px] font-semibold text-[#3730A3] shadow-sm">
-              <ShieldCheck className="h-4 w-4 text-[#2563EB] shrink-0" />
-              {settings.universityName}
-            </div>
-
-            <div className="space-y-2.5">
-              <h1
-                className="font-display font-extrabold tracking-tight text-[#111827]"
-                style={{ fontSize: 'clamp(2.1rem, 4.2vw, 3.25rem)', lineHeight: 1.08 }}
-              >
-                Your Voice. Our Responsibility.
-              </h1>
-              <p
-                className="font-display font-bold tracking-tight text-[#4F46E5]"
-                style={{ fontSize: 'clamp(1.1rem, 1.8vw, 1.4rem)', lineHeight: 1.3 }}
-              >
-                UniDesk – University Complaint Management System
-              </p>
-            </div>
-
-            <p
-              className="leading-relaxed text-[#334155]"
-              style={{ fontSize: 'clamp(1rem, 1.3vw, 1.125rem)' }}
+        <div className="portal-container">
+          <div className="unidesk-hero-split">
+            {/* Left: Full pure, untinted university campus photo */}
+            <div
+              className="overflow-hidden rounded-3xl border border-[#E2E8F8] bg-white p-2"
+              style={{ boxShadow: '0 20px 50px -16px rgba(15, 23, 42, 0.16)' }}
             >
-              A centralized digital platform to submit, track, and manage university-related
-              complaints efficiently.
-            </p>
+              <img
+                src="/images/aurora-campus.jpg"
+                alt={`${settings.universityName} campus`}
+                className="w-full h-auto block rounded-2xl object-cover aspect-[16/10]"
+                style={{ objectPosition: 'left center' }}
+              />
+            </div>
 
-            <div className="pt-2 flex flex-col sm:flex-row gap-3">
-              <Link
-                to={submitPath}
-                state={submitState}
-                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#7C3AED] px-6 py-3 text-[15px] sm:text-[16px] font-semibold text-white shadow-lg shadow-indigo-500/25 transition-all hover:from-[#1D4ED8] hover:to-[#6D28D9]"
+            {/* Right: Crisp white card */}
+            <div
+              className="rounded-3xl bg-white border border-[#E2E8F8] space-y-5"
+              style={{
+                padding: 'clamp(1.75rem, 3vw, 2.5rem)',
+                boxShadow: '0 20px 50px -15px rgba(37, 99, 235, 0.14)',
+              }}
+            >
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#C7D2FE] bg-[#F5F7FF] px-4 py-1.5 text-[13px] font-semibold text-[#3730A3]">
+                <ShieldCheck className="h-4 w-4 text-[#2563EB] shrink-0" />
+                {settings.universityName}
+              </div>
+
+              <div className="space-y-2.5">
+                <h1
+                  className="font-display font-extrabold tracking-tight text-[#111827]"
+                  style={{ fontSize: 'clamp(2rem, 3.6vw, 3rem)', lineHeight: 1.08 }}
+                >
+                  Your Voice. Our Responsibility.
+                </h1>
+                <p
+                  className="font-display font-bold tracking-tight text-[#4F46E5]"
+                  style={{ fontSize: 'clamp(1.05rem, 1.5vw, 1.3rem)', lineHeight: 1.35 }}
+                >
+                  UniDesk – University Complaint Management System
+                </p>
+              </div>
+
+              <p
+                className="leading-relaxed text-[#334155]"
+                style={{ fontSize: 'clamp(0.98rem, 1.15vw, 1.08rem)' }}
               >
-                Submit a Complaint
-                <ArrowRight className="h-5 w-5" />
-              </Link>
-              <Link
-                to="/track"
-                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3 text-[15px] sm:text-[16px] font-semibold text-[#1E293B] shadow-sm transition-all hover:border-[#6366F1] hover:bg-[#F5F7FF] hover:text-[#2563EB]"
-              >
-                <SearchCheck className="h-5 w-5 text-[#4F46E5]" />
-                Track Your Complaint
-              </Link>
+                A centralized digital platform to submit, track, and manage university-related
+                complaints efficiently.
+              </p>
+
+              <div className="pt-2 flex flex-col sm:flex-row gap-3">
+                <Link
+                  to={submitPath}
+                  state={submitState}
+                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#7C3AED] px-6 py-3 text-[15px] font-semibold text-white shadow-lg shadow-indigo-500/25 transition-all hover:from-[#1D4ED8] hover:to-[#6D28D9] whitespace-nowrap"
+                >
+                  Submit a Complaint
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  to="/track"
+                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3 text-[15px] font-semibold text-[#1E293B] shadow-sm transition-all hover:border-[#6366F1] hover:bg-[#F5F7FF] hover:text-[#2563EB] whitespace-nowrap"
+                >
+                  <SearchCheck className="h-4 w-4 text-[#4F46E5]" />
+                  Track Your Complaint
+                </Link>
+              </div>
             </div>
           </div>
         </div>

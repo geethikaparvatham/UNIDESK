@@ -4366,3 +4366,18 @@ video {
 #contact {
   scroll-margin-top: 78px;
 }
+
+/* Split hero: spacious pure campus photo left, crisp white card right */
+.unidesk-hero-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .unidesk-hero-split {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+    gap: 2.5rem;
+  }
+}
