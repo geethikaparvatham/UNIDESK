@@ -161,79 +161,68 @@ export function LandingPage() {
         className="relative w-full overflow-hidden flex items-center"
         style={{ minHeight: '580px' }}
       >
-        {/* Full-width university campus background image */}
+        {/* Full-width university campus background image — pure, untinted */}
         <img
           src="/images/aurora-campus.jpg"
           alt={`${settings.universityName} campus`}
           className="absolute inset-0 h-full w-full object-cover"
           style={{ objectPosition: 'center' }}
         />
-        {/* Deep blue / indigo / subtle purple readability overlay */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(110deg, rgba(15, 23, 42, 0.88) 0%, rgba(30, 58, 138, 0.78) 52%, rgba(91, 33, 182, 0.62) 100%)',
-          }}
-        />
 
-        <div className="portal-container relative z-10 py-16 sm:py-24">
-          <div className="max-w-3xl space-y-6">
-            <div
-              className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-[14px] font-semibold text-white"
-              style={{
-                backgroundColor: 'rgba(255, 255, 255, 0.14)',
-                border: '1px solid rgba(255, 255, 255, 0.28)',
-                backdropFilter: 'blur(8px)',
-              }}
-            >
-              <ShieldCheck className="h-4 w-4 text-[#A5B4FC] shrink-0" />
+        <div className="portal-container relative z-10 py-14 sm:py-20">
+          <div
+            className="rounded-3xl space-y-5"
+            style={{
+              maxWidth: '580px',
+              padding: 'clamp(1.75rem, 3.5vw, 2.75rem)',
+              backgroundColor: 'rgba(255, 255, 255, 0.88)',
+              border: '1px solid rgba(255, 255, 255, 0.95)',
+              backdropFilter: 'blur(10px)',
+              boxShadow: '0 20px 50px -15px rgba(15, 23, 42, 0.25)',
+            }}
+          >
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#C7D2FE] bg-white px-4 py-1.5 text-[13px] font-semibold text-[#3730A3] shadow-sm">
+              <ShieldCheck className="h-4 w-4 text-[#2563EB] shrink-0" />
               {settings.universityName}
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-2.5">
               <h1
-                className="font-display font-extrabold tracking-tight text-white"
-                style={{ fontSize: 'clamp(2.25rem, 4.6vw, 3.75rem)', lineHeight: 1.08 }}
+                className="font-display font-extrabold tracking-tight text-[#111827]"
+                style={{ fontSize: 'clamp(2.1rem, 4.2vw, 3.25rem)', lineHeight: 1.08 }}
               >
                 Your Voice. Our Responsibility.
               </h1>
               <p
-                className="font-display font-bold tracking-tight"
-                style={{ fontSize: 'clamp(1.2rem, 2.1vw, 1.625rem)', color: '#C7D2FE' }}
+                className="font-display font-bold tracking-tight text-[#4F46E5]"
+                style={{ fontSize: 'clamp(1.1rem, 1.8vw, 1.4rem)', lineHeight: 1.3 }}
               >
                 UniDesk – University Complaint Management System
               </p>
             </div>
 
             <p
-              className="leading-relaxed max-w-2xl"
-              style={{ fontSize: 'clamp(1.05rem, 1.4vw, 1.2rem)', color: '#E2E8F0' }}
+              className="leading-relaxed text-[#334155]"
+              style={{ fontSize: 'clamp(1rem, 1.3vw, 1.125rem)' }}
             >
               A centralized digital platform to submit, track, and manage university-related
               complaints efficiently.
             </p>
 
-            <div className="pt-2 flex flex-col sm:flex-row gap-3.5">
+            <div className="pt-2 flex flex-col sm:flex-row gap-3">
               <Link
                 to={submitPath}
                 state={submitState}
-                className="inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#7C3AED] px-7 py-3.5 text-[16px] sm:text-[17px] font-semibold text-white shadow-lg shadow-indigo-500/25 transition-all hover:from-[#1D4ED8] hover:to-[#6D28D9]"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#7C3AED] px-6 py-3 text-[15px] sm:text-[16px] font-semibold text-white shadow-lg shadow-indigo-500/25 transition-all hover:from-[#1D4ED8] hover:to-[#6D28D9]"
               >
                 Submit a Complaint
                 <ArrowRight className="h-5 w-5" />
               </Link>
               <Link
                 to="/track"
-                className="inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-xl px-7 py-3.5 text-[16px] sm:text-[17px] font-semibold text-white transition-all"
-                style={{
-                  backgroundColor: 'rgba(255, 255, 255, 0.14)',
-                  border: '1px solid rgba(255, 255, 255, 0.42)',
-                  backdropFilter: 'blur(8px)',
-                }}
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3 text-[15px] sm:text-[16px] font-semibold text-[#1E293B] shadow-sm transition-all hover:border-[#6366F1] hover:bg-[#F5F7FF] hover:text-[#2563EB]"
               >
-                <SearchCheck className="h-5 w-5" />
+                <SearchCheck className="h-5 w-5 text-[#4F46E5]" />
                 Track Your Complaint
               </Link>
             </div>
