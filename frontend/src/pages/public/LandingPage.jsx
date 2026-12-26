@@ -479,46 +479,90 @@ export function LandingPage() {
             </p>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="unidesk-steps-grid">
             {HOW_IT_WORKS_STEPS.map((item, idx) => {
               const Icon = item.icon;
+              const isLast = idx === HOW_IT_WORKS_STEPS.length - 1;
               return (
-                <div key={item.step} className="relative flex">
-                  <div className="unidesk-card-hover flex flex-col w-full rounded-2xl border border-[#E2E8F8] bg-white p-6 shadow-sm">
-                    <div className="flex items-center justify-between gap-2 mb-5">
+                <div key={item.step} className="flex flex-col items-center h-full">
+                  {/* Numbered Step Node + Connecting Line & Arrow (Desktop) */}
+                  <div className="relative flex w-full items-center justify-center mb-5" style={{ height: '40px' }}>
+                    {idx > 0 && (
                       <span
-                        className="flex h-12 w-12 items-center justify-center rounded-xl shrink-0"
-                        style={{ backgroundColor: item.bg, color: item.accent }}
+                        aria-hidden="true"
+                        className="unidesk-step-connector absolute"
+                        style={{
+                          left: '-10px',
+                          right: 'calc(50% + 22px)',
+                          height: '2px',
+                          backgroundColor: '#C7D2FE',
+                        }}
+                      />
+                    )}
+                    {!isLast && (
+                      <span
+                        aria-hidden="true"
+                        className="unidesk-step-connector absolute"
+                        style={{
+                          left: 'calc(50% + 22px)',
+                          right: '-10px',
+                          height: '2px',
+                          backgroundColor: '#C7D2FE',
+                        }}
+                      />
+                    )}
+                    <span
+                      className="relative z-10 flex items-center justify-center rounded-full text-white font-display font-bold shadow-md"
+                      style={{
+                        width: '40px',
+                        height: '40px',
+                        fontSize: '15px',
+                        background: 'linear-gradient(135deg, #2563EB 0%, #7C3AED 100%)',
+                        boxShadow: '0 6px 16px -4px rgba(79, 70, 229, 0.4)',
+                      }}
+                    >
+                      {idx + 1}
+                    </span>
+                    {!isLast && (
+                      <span
+                        aria-hidden="true"
+                        className="unidesk-step-connector absolute z-10 rounded-full bg-white border border-[#C7D2FE] text-[#4F46E5]"
+                        style={{
+                          width: '22px',
+                          height: '22px',
+                          right: '-21px',
+                          top: '9px',
+                        }}
                       >
-                        <Icon className="h-6 w-6" />
+                        <ArrowRight className="h-3 w-3" />
                       </span>
-                      <span className="rounded-full bg-[#F5F7FF] border border-[#C7D2FE] px-3 py-1 text-[12px] font-bold text-[#3730A3] whitespace-nowrap">
-                        {item.step}
-                      </span>
-                    </div>
-                    <h3 className="font-display text-[18px] font-bold text-[#111827] leading-snug">
+                    )}
+                  </div>
+
+                  {/* Balanced Equal-Height Step Card */}
+                  <div
+                    className="unidesk-card-hover flex flex-col items-center text-center w-full flex-1 rounded-2xl bg-white border border-[#E2E8F8] shadow-sm"
+                    style={{
+                      padding: '24px 18px',
+                      borderTop: `3px solid ${item.accent}`,
+                    }}
+                  >
+                    <span
+                      className="flex h-12 w-12 items-center justify-center rounded-xl shrink-0 mb-3"
+                      style={{ backgroundColor: item.bg, color: item.accent }}
+                    >
+                      <Icon className="h-6 w-6" />
+                    </span>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748B] mb-1">
+                      {item.step}
+                    </span>
+                    <h3 className="font-display text-[17px] font-bold text-[#111827] leading-snug mb-2">
                       {item.title}
                     </h3>
-                    <p className="mt-2 text-[14px] sm:text-[15px] leading-relaxed text-[#475569]">
+                    <p className="text-[14px] leading-relaxed text-[#475569]">
                       {item.desc}
                     </p>
                   </div>
-
-                  {/* Connecting arrow between steps on desktop */}
-                  {idx < HOW_IT_WORKS_STEPS.length - 1 && (
-                    <span
-                      aria-hidden="true"
-                      className="hidden lg:flex items-center justify-center absolute z-10 rounded-full bg-white border border-[#C7D2FE] text-[#4F46E5] shadow-sm"
-                      style={{
-                        width: '28px',
-                        height: '28px',
-                        right: '-26px',
-                        top: '44px',
-                      }}
-                    >
-                      <ArrowRight className="h-4 w-4" />
-                    </span>
-                  )}
                 </div>
               );
             })}
