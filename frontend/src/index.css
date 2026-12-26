@@ -4382,29 +4382,36 @@ video {
   }
 }
 
-/* Balanced 5-step horizontal How It Works stepper */
-.unidesk-steps-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
+/* Centered 3 + 2 How It Works stepper with side whitespace */
+.unidesk-steps-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+  max-width: 1020px;
+  margin: 0 auto;
+}
+
+.unidesk-steps-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 2rem 2.25rem;
+}
+
+.unidesk-step-item {
+  width: 100%;
+  max-width: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .unidesk-step-connector {
   display: none;
 }
 
-@media (min-width: 640px) {
-  .unidesk-steps-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1100px) {
-  .unidesk-steps-grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 1.25rem;
-  }
-
+@media (min-width: 1024px) {
   .unidesk-step-connector {
     display: flex;
     align-items: center;
