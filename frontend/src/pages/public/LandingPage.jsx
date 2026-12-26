@@ -615,58 +615,36 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* 6. CALL-TO-ACTION BANNER */}
-      <section className="w-full bg-white py-16 sm:py-20">
+      {/* 6. CALL-TO-ACTION BANNER (Compact) */}
+      <section className="w-full bg-white py-10 sm:py-12">
         <div className="portal-container">
           <div
-            className="relative overflow-hidden rounded-3xl text-center text-white"
+            className="relative overflow-hidden rounded-2xl text-white max-w-4xl mx-auto"
             style={{
               background: 'linear-gradient(120deg, #1D4ED8 0%, #4F46E5 55%, #7C3AED 100%)',
-              boxShadow: '0 24px 60px -18px rgba(79, 70, 229, 0.35)',
-              padding: 'clamp(3rem, 6vw, 4.5rem) clamp(1.5rem, 5vw, 3.5rem)',
+              boxShadow: '0 14px 34px -12px rgba(79, 70, 229, 0.32)',
+              padding: 'clamp(1.5rem, 2.5vw, 2rem) clamp(1.5rem, 3vw, 2.5rem)',
             }}
           >
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute rounded-full"
-              style={{
-                width: '16rem',
-                height: '16rem',
-                top: '-5rem',
-                right: '-5rem',
-                backgroundColor: 'rgba(255, 255, 255, 0.14)',
-                filter: 'blur(40px)',
-              }}
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute rounded-full"
-              style={{
-                width: '16rem',
-                height: '16rem',
-                bottom: '-6rem',
-                left: '-4rem',
-                backgroundColor: 'rgba(255, 255, 255, 0.1)',
-                filter: 'blur(40px)',
-              }}
-            />
-
-            <div className="relative z-10 max-w-2xl mx-auto space-y-5">
-              <h2 className="font-display text-[30px] sm:text-[40px] font-extrabold tracking-tight leading-tight">
-                Have an Issue? We Are Here to Help.
-              </h2>
-              <p className="text-[17px] sm:text-[19px] leading-relaxed" style={{ color: '#E0E7FF' }}>
-                Share your concerns through UniDesk and follow the progress until resolution.
-              </p>
-              <div className="pt-2">
-                <Link
-                  to={getStartedPath}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-8 py-3.5 text-[16px] sm:text-[17px] font-bold text-[#3730A3] shadow-lg transition-all hover:bg-[#F5F7FF]"
+            <div className="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left">
+              <div className="space-y-1.5">
+                <h2
+                  className="font-display font-extrabold tracking-tight leading-tight"
+                  style={{ fontSize: 'clamp(1.3rem, 2.1vw, 1.65rem)' }}
                 >
-                  Get Started
-                  <ArrowRight className="h-5 w-5" />
-                </Link>
+                  Have an Issue? We Are Here to Help.
+                </h2>
+                <p className="text-[14px] sm:text-[15px] leading-relaxed" style={{ color: '#E0E7FF' }}>
+                  Share your concerns through UniDesk and follow the progress until resolution.
+                </p>
               </div>
+              <Link
+                to={getStartedPath}
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-6 py-2.5 text-[15px] font-bold text-[#3730A3] shadow-md transition-all hover:bg-[#F5F7FF] whitespace-nowrap"
+              >
+                Get Started
+                <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
           </div>
         </div>
