@@ -140,6 +140,8 @@ export function getDepartmentDistribution(complaints = []) {
     const shortDept = c.department
       .replace('Computer Science & Engineering', 'CSE')
       .replace('CSE - Core Agentic AI', 'Agentic AI')
+      .replace('CSE - Core', 'CSE Core')
+      .replace('CSE - Agentic AI', 'Agentic AI')
       .replace('CSE - Gen AI', 'Gen AI')
       .replace('CSE - AIML', 'AIML')
       .replace('CSE - Data Science', 'Data Sci.');

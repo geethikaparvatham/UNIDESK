@@ -27,8 +27,9 @@ export const ALL_CATEGORIES = [
 
 export const DEPARTMENTS = [
   'Computer Science & Engineering',
+  'CSE - Core',
   'CSE - Gen AI',
-  'CSE - Core Agentic AI',
+  'CSE - Agentic AI',
   'CSE - AIML',
   'CSE - Data Science',
 ];
