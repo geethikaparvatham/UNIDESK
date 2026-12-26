@@ -6,7 +6,7 @@ export const DEFAULT_SETTINGS = {
   universityName: 'Aurora Deemed to be University',
   portalName: 'UniDesk — University Complaint Management Portal',
   supportEmail: 'complaints@aurora.edu.in',
-  supportPhone: '+91 40 2766 2666',
+  supportPhone: '+91 900000926',
   officeLocation: 'Main Administrative Block, Ground Floor, Student Complaint Cell',
   slaStandardDays: 5,
   slaCriticalHours: 24,
