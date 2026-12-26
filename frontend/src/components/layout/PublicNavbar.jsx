@@ -121,7 +121,7 @@ export function PublicNavbar() {
             style={{ width: '1px', height: '30px', backgroundColor: '#CBD5E1' }}
           />
           <span className="hidden sm:flex flex-col leading-tight shrink-0">
-            <span className="font-display text-[19px] font-extrabold tracking-tight text-[#111827]">
+            <span className="font-display text-[20px] font-extrabold tracking-tight text-[#111827]">
               Uni<span className="text-[#4F46E5]">Desk</span>
             </span>
             <span className="text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
