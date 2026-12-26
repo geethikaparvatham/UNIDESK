@@ -191,8 +191,14 @@ export function ForgotPasswordPage() {
                   <label htmlFor="reset-phone" className="label-text">
                     Registered Phone Number
                   </label>
-                  <div className="relative">
-                    <Phone className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                  <div className="input-field flex items-center gap-2.5 overflow-hidden" style={{ padding: 0 }}>
+                    <span
+                      className="flex items-center justify-center gap-1.5 self-stretch px-3.5 text-[15px] font-bold text-slate-700 bg-slate-50 shrink-0 select-none"
+                      style={{ borderRight: '1px solid #E2E8F0' }}
+                    >
+                      <Phone className="h-4 w-4 text-slate-400" />
+                      +91
+                    </span>
                     <input
                       id="reset-phone"
                       type="tel"
@@ -200,8 +206,9 @@ export function ForgotPasswordPage() {
                       maxLength={10}
                       value={form.phone}
                       onChange={(e) => handleChange('phone', e.target.value)}
-                      placeholder="e.g., 9876543210"
-                      className="input-field pl-10"
+                      placeholder="9876543210"
+                      className="w-full bg-transparent pr-4 py-2.5 text-[16px] text-slate-900 placeholder:text-slate-400 outline-none"
+                      style={{ border: 'none', outline: 'none' }}
                     />
                   </div>
                 </div>

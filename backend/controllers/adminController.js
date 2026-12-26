@@ -430,9 +430,21 @@ export async function updateStaff(req, res, next) {
     const staff = await Staff.findOne({ staffId }).select('-password -__v');
     if (!staff) return res.status(404).json({ success: false, message: 'Staff account not found.' });
 
-    const allowed = ['name', 'department', 'designation', 'specialty', 'phone', 'office', 'status'];
+    const allowed = ['name', 'department', 'designation', 'specialty', 'office', 'status'];
     for (const field of allowed) {
       if (req.body?.[field] !== undefined) staff[field] = req.body[field];
+    }
+    if (req.body?.phone !== undefined) {
+      const digits = String(req.body.phone || '').replace(/\D/g, '');
+      const cleanPhone =
+        digits.length > 10 && digits.startsWith('91') ? digits.slice(2, 12) : digits;
+      if (cleanPhone && !/^[6-9]\d{9}$/.test(cleanPhone)) {
+        return res.status(400).json({
+          success: false,
+          message: 'Phone number must start with 9, 8, 7, or 6 and be exactly 10 digits.',
+        });
+      }
+      staff.phone = cleanPhone;
     }
     await staff.save();
     return res.status(200).json({ success: true, staff });
@@ -551,6 +563,18 @@ export async function updateStudent(req, res, next) {
     const allowed = ['name', 'department', 'course', 'year', 'hostel', 'status'];
     for (const field of allowed) {
       if (req.body?.[field] !== undefined) student[field] = req.body[field];
+    }
+    if (req.body?.phone !== undefined) {
+      const digits = String(req.body.phone || '').replace(/\D/g, '');
+      const cleanPhone =
+        digits.length > 10 && digits.startsWith('91') ? digits.slice(2, 12) : digits;
+      if (!/^[6-9]\d{9}$/.test(cleanPhone)) {
+        return res.status(400).json({
+          success: false,
+          message: 'Phone number must start with 9, 8, 7, or 6 and be exactly 10 digits.',
+        });
+      }
+      student.phone = cleanPhone;
     }
 
     // Optional password set/reset (re-hashed automatically by Student pre('save') middleware)

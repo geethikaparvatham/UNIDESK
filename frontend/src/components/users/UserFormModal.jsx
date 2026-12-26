@@ -2,6 +2,14 @@ import React, { useEffect, useState } from 'react';
 import { Modal } from '../ui/Modal.jsx';
 import { DEPARTMENTS, YEARS_OF_STUDY } from '../../data/constants.js';
 
+const sanitizeIndianPhone = (raw) => {
+  const digits = String(raw || '').replace(/\D/g, '');
+  if (digits.length > 10 && digits.startsWith('91')) {
+    return digits.slice(2, 12);
+  }
+  return digits.slice(0, 10);
+};
+
 export function UserFormModal({ open, onClose, role = 'management', initialUser = null, onSave }) {
   const isEditing = Boolean(initialUser);
   const isStaff = role === 'management' || role === 'staff';
@@ -32,7 +40,7 @@ export function UserFormModal({ open, onClose, role = 'management', initialUser 
           specialty: initialUser.specialty || 'Academic',
           year: initialUser.year || YEARS_OF_STUDY[0],
           studentId: initialUser.studentId || initialUser.id || '',
-          phone: initialUser.phone || '',
+          phone: sanitizeIndianPhone(initialUser.phone),
           office: initialUser.office || '',
           hostel: initialUser.hostel || 'Day Scholar',
           status: initialUser.status || 'Active',
@@ -66,6 +74,10 @@ export function UserFormModal({ open, onClose, role = 'management', initialUser 
     if (isStaff && !form.designation.trim()) {
       next.designation = 'Designation is required for staff coordinators.';
     }
+    const cleanPhone = sanitizeIndianPhone(form.phone);
+    if ((!isStaff || cleanPhone) && !/^[6-9]\d{9}$/.test(cleanPhone)) {
+      next.phone = 'Phone number must start with 9, 8, 7, or 6 and be exactly 10 digits.';
+    }
     setErrors(next);
     if (Object.keys(next).length > 0) return;
 
@@ -73,7 +85,7 @@ export function UserFormModal({ open, onClose, role = 'management', initialUser 
       name: form.name.trim(),
       email: form.email.trim().toLowerCase(),
       department: form.department,
-      phone: form.phone.trim(),
+      phone: cleanPhone,
       status: form.status,
       ...(isStaff
         ? {
@@ -251,14 +263,38 @@ export function UserFormModal({ open, onClose, role = 'management', initialUser 
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="label-text">Phone</label>
-            <input
-              type="text"
-              value={form.phone}
-              onChange={(e) => setForm((p) => ({ ...p, phone: e.target.value }))}
-              placeholder="+1 (555) 284-XXXX"
-              className="input-field"
-            />
+            <label htmlFor="user-form-phone" className="label-text">
+              Phone Number
+            </label>
+            <div
+              className={`input-field flex items-center gap-2.5 overflow-hidden ${
+                errors.phone ? 'input-error' : ''
+              }`}
+              style={{ padding: 0 }}
+            >
+              <span
+                className="flex items-center justify-center self-stretch px-3.5 text-[15px] font-bold text-slate-700 bg-slate-50 shrink-0 select-none"
+                style={{ borderRight: '1px solid #E2E8F0' }}
+              >
+                +91
+              </span>
+              <input
+                id="user-form-phone"
+                type="tel"
+                inputMode="numeric"
+                maxLength={10}
+                value={form.phone}
+                onChange={(e) => {
+                  const nextPhone = sanitizeIndianPhone(e.target.value);
+                  setForm((p) => ({ ...p, phone: nextPhone }));
+                  if (errors.phone) setErrors((p) => ({ ...p, phone: undefined }));
+                }}
+                placeholder="9876543210"
+                className="w-full bg-transparent pr-4 py-2.5 text-[16px] text-slate-900 placeholder:text-slate-400 outline-none"
+                style={{ border: 'none', outline: 'none' }}
+              />
+            </div>
+            {errors.phone && <p className="mt-1 text-xs font-semibold text-rose-600">{errors.phone}</p>}
           </div>
           <div>
             <label className="label-text">Account Status</label>

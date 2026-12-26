@@ -30,8 +30,9 @@ export function RegisterPage() {
       // Allow alphabets and spaces only (strip digits and special characters)
       value = rawValue.replace(/[^A-Za-z\s]/g, '');
     } else if (field === 'contactNumber') {
-      // Allow digits only, capped at 10 digits
-      value = rawValue.replace(/\D/g, '').slice(0, 10);
+      // Allow digits only, capped at 10 digits (strip leading +91 when pasted)
+      const digits = rawValue.replace(/\D/g, '');
+      value = digits.length > 10 && digits.startsWith('91') ? digits.slice(2, 12) : digits.slice(0, 10);
     }
     setForm((prev) => ({ ...prev, [field]: value }));
     if (errors[field]) setErrors((prev) => ({ ...prev, [field]: undefined }));
@@ -246,8 +247,19 @@ export function RegisterPage() {
                 <label htmlFor="reg-contact" className="label-text">
                   Contact Number
                 </label>
-                <div className="relative">
-                  <Phone className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400" />
+                <div
+                  className={`input-field flex items-center gap-2.5 overflow-hidden ${
+                    errors.contactNumber ? 'input-error' : ''
+                  }`}
+                  style={{ padding: 0 }}
+                >
+                  <span
+                    className="flex items-center justify-center gap-1.5 self-stretch px-3.5 text-[15px] font-bold text-slate-700 bg-slate-50 shrink-0 select-none"
+                    style={{ borderRight: '1px solid #E2E8F0' }}
+                  >
+                    <Phone className="h-4 w-4 text-slate-400" />
+                    +91
+                  </span>
                   <input
                     id="reg-contact"
                     type="tel"
@@ -255,8 +267,9 @@ export function RegisterPage() {
                     onChange={(e) => handleChange('contactNumber', e.target.value)}
                     maxLength={10}
                     inputMode="numeric"
-                    placeholder="e.g., 9876543210"
-                    className={`input-field pl-11 ${errors.contactNumber ? 'input-error' : ''}`}
+                    placeholder="9876543210"
+                    className="w-full bg-transparent pr-4 py-2.5 text-[16px] text-slate-900 placeholder:text-slate-400 outline-none"
+                    style={{ border: 'none', outline: 'none' }}
                   />
                 </div>
                 {errors.contactNumber && (

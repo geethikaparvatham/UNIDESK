@@ -13,6 +13,18 @@ export async function updateStudentProfile(req, res, next) {
         req.user[field] = String(req.body[field]).trim();
       }
     }
+    if (req.body?.phone !== undefined) {
+      const digits = String(req.body.phone || '').replace(/\D/g, '');
+      const cleanPhone =
+        digits.length > 10 && digits.startsWith('91') ? digits.slice(2, 12) : digits;
+      if (!/^[6-9]\d{9}$/.test(cleanPhone)) {
+        return res.status(400).json({
+          success: false,
+          message: 'Phone number must start with 9, 8, 7, or 6 and be exactly 10 digits.',
+        });
+      }
+      req.user.phone = cleanPhone;
+    }
     await req.user.save();
     return res.status(200).json({ success: true, student: req.user });
   } catch (err) {

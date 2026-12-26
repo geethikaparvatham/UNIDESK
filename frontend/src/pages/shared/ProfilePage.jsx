@@ -9,6 +9,14 @@ import { AVATAR_PALETTES, COURSES, DEPARTMENTS, YEARS_OF_STUDY } from '../../dat
 import { formatDate } from '../../utils/formatters.js';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle.js';
 
+const sanitizeIndianPhone = (raw) => {
+  const digits = String(raw || '').replace(/\D/g, '');
+  if (digits.length > 10 && digits.startsWith('91')) {
+    return digits.slice(2, 12);
+  }
+  return digits.slice(0, 10);
+};
+
 export function ProfilePage() {
   useDocumentTitle('My Profile');
   const { currentUser, updateProfile, updatePassword } = useAuth();
@@ -16,7 +24,7 @@ export function ProfilePage() {
 
   const [form, setForm] = useState({
     name: currentUser?.name || '',
-    phone: currentUser?.phone || '',
+    phone: sanitizeIndianPhone(currentUser?.phone),
     department: currentUser?.department || DEPARTMENTS[0],
     course: currentUser?.course || COURSES[0],
     year: currentUser?.year || YEARS_OF_STUDY[0],
@@ -34,15 +42,25 @@ export function ProfilePage() {
   });
   const [pwdError, setPwdError] = useState('');
 
+  const [phoneError, setPhoneError] = useState('');
+
   const handleSaveProfile = async (e) => {
     e.preventDefault();
+    setPhoneError('');
     if (!form.name.trim()) {
       toast.error('Name required', 'Full name cannot be empty.');
       return;
     }
+    const cleanPhone = sanitizeIndianPhone(form.phone);
+    if ((currentUser?.role === 'student' || cleanPhone) && !/^[6-9]\d{9}$/.test(cleanPhone)) {
+      const msg = 'Phone number must start with 9, 8, 7, or 6 and be exactly 10 digits.';
+      setPhoneError(msg);
+      toast.error('Invalid phone number', msg);
+      return;
+    }
     const res = await updateProfile({
       name: form.name.trim(),
-      phone: form.phone.trim(),
+      phone: cleanPhone,
       department: form.department,
       bio: form.bio.trim(),
       avatarColor: form.avatarColor,
@@ -183,14 +201,40 @@ export function ProfilePage() {
                 </select>
               </div>
               <div>
-                <label className="label-text">Phone Number</label>
-                <input
-                  type="text"
-                  value={form.phone}
-                  onChange={(e) => setForm((p) => ({ ...p, phone: e.target.value }))}
-                  placeholder="+1 (555) 000-0000"
-                  className="input-field"
-                />
+                <label htmlFor="profile-phone" className="label-text">
+                  Phone Number
+                </label>
+                <div
+                  className={`input-field flex items-center gap-2.5 p-0 overflow-hidden ${
+                    phoneError ? 'input-error' : ''
+                  }`}
+                  style={{ padding: 0 }}
+                >
+                  <span
+                    className="flex items-center justify-center self-stretch px-3.5 text-[15px] font-bold text-slate-700 bg-slate-50 shrink-0 select-none"
+                    style={{ borderRight: '1px solid #E2E8F0' }}
+                  >
+                    +91
+                  </span>
+                  <input
+                    id="profile-phone"
+                    type="tel"
+                    inputMode="numeric"
+                    maxLength={10}
+                    value={form.phone}
+                    onChange={(e) => {
+                      const nextPhone = sanitizeIndianPhone(e.target.value);
+                      setForm((p) => ({ ...p, phone: nextPhone }));
+                      if (phoneError) setPhoneError('');
+                    }}
+                    placeholder="9876543210"
+                    className="w-full bg-transparent pr-4 py-2.5 text-[16px] text-slate-900 placeholder:text-slate-400 outline-none"
+                    style={{ border: 'none', outline: 'none' }}
+                  />
+                </div>
+                {phoneError && (
+                  <p className="mt-1.5 text-[13px] font-semibold text-rose-600">{phoneError}</p>
+                )}
               </div>
             </div>
 
