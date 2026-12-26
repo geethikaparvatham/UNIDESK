@@ -4345,3 +4345,14 @@ video {
     display: table-cell;
   }
 }
+
+/* Smooth hover elevation for Home Page cards */
+.unidesk-card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.unidesk-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: #C7D2FE;
+  box-shadow: 0 14px 32px -10px rgba(37, 99, 235, 0.16);
+}
