@@ -1,5 +1,6 @@
 import path from 'node:path';
 import fs from 'node:fs';
+import os from 'node:os';
 import fsPromises from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { Router } from 'express';
@@ -16,7 +17,10 @@ import { authorizeRoles } from '../middleware/roleMiddleware.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-export const uploadsDir = path.resolve(__dirname, '..', 'uploads', 'resolutions');
+// Use writable /tmp on Vercel serverless (filesystem is read-only elsewhere)
+export const uploadsDir = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'unidesk-uploads')
+  : path.resolve(__dirname, '..', 'uploads', 'resolutions');
 
 // Synchronous setup runs once at server startup (Module 6: sync fs operation)
 fs.mkdirSync(uploadsDir, { recursive: true });

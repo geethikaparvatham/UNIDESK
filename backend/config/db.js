@@ -9,7 +9,16 @@ mongoose.connection.on('error', (err) => {
   console.error(`[UniDesk DB] MongoDB runtime error: ${err.message}`);
 });
 
+let pendingConnection = null;
+
 export async function connectDB() {
+  if (mongoose.connection.readyState === 1) {
+    return true;
+  }
+  if (pendingConnection) {
+    return pendingConnection;
+  }
+
   const uri = process.env.MONGO_URI || '';
 
   if (!uri || uri.includes('<username>') || uri.includes('<password>') || uri.includes('<cluster>')) {
@@ -20,14 +29,21 @@ export async function connectDB() {
     return false;
   }
 
-  try {
-    const conn = await mongoose.connect(uri, {
+  pendingConnection = mongoose
+    .connect(uri, {
       dbName: 'UniDesk',
+    })
+    .then((conn) => {
+      console.log(`[UniDesk DB] MongoDB connected: ${conn.connection.host}/${conn.connection.name}`);
+      return true;
+    })
+    .catch((error) => {
+      console.error(`[UniDesk DB] Connection failed: ${error.message}`);
+      return false;
+    })
+    .finally(() => {
+      pendingConnection = null;
     });
-    console.log(`[UniDesk DB] MongoDB connected: ${conn.connection.host}/${conn.connection.name}`);
-    return true;
-  } catch (error) {
-    console.error(`[UniDesk DB] Connection failed: ${error.message}`);
-    return false;
-  }
+
+  return pendingConnection;
 }
