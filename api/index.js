@@ -5,7 +5,7 @@ import express from 'express';
 import cors from 'cors';
 import mongoose from 'mongoose';
 
-import { connectDB } from '../backend/config/db.js';
+import { connectDB, lastDbError } from '../backend/config/db.js';
 import authRoutes from '../backend/routes/authRoutes.js';
 import studentRoutes from '../backend/routes/studentRoutes.js';
 import staffRoutes from '../backend/routes/staffRoutes.js';
@@ -50,11 +50,15 @@ app.get('/api', (_req, res) => {
 });
 
 app.get('/api/health', (_req, res) => {
+  const connected = mongoose.connection.readyState === 1;
   res.status(200).json({
     status: 'ok',
     service: 'UniDesk Backend API',
-    database: mongoose.connection.readyState === 1 ? 'connected' : 'not_connected',
+    database: connected ? 'connected' : 'not_connected',
     dbName: mongoose.connection.name || 'UniDesk',
+    mongoUriConfigured: Boolean(process.env.MONGO_URI),
+    jwtSecretConfigured: Boolean(process.env.JWT_SECRET),
+    ...(connected || !lastDbError ? {} : { dbError: lastDbError }),
   });
 });
 
