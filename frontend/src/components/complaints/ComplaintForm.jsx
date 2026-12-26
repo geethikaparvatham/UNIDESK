@@ -58,6 +58,9 @@ export function ComplaintForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const availableCategories = CATEGORIES_BY_SECTOR[form.sector] || [];
+  const filteredFaculty = facultyList.filter(
+    (f) => !f.specialty || f.specialty === 'Both' || f.specialty === form.sector
+  );
   const isDirty =
     form.title.trim() !== '' ||
     form.description.trim() !== '' ||
@@ -68,8 +71,9 @@ export function ComplaintForm() {
       ...prev,
       sector,
       category: CATEGORIES_BY_SECTOR[sector][0],
+      facultyId: '',
     }));
-    setErrors((prev) => ({ ...prev, category: undefined }));
+    setErrors((prev) => ({ ...prev, category: undefined, facultyId: undefined }));
   };
 
   const handleFileChange = (e) => {
@@ -334,9 +338,10 @@ export function ComplaintForm() {
             className="input-field bg-white"
           >
             <option value="">-- Optional: choose one concerned faculty / sir --</option>
-            {facultyList.map((f) => (
+            {filteredFaculty.map((f) => (
               <option key={f.id} value={f.id}>
-                {f.name} — {f.designation || f.specialty || 'Faculty'} ({f.department})
+                {f.name}
+                {f.designation ? ` — ${f.designation}` : ''} ({f.department})
               </option>
             ))}
           </select>
