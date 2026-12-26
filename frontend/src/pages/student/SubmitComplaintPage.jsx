@@ -10,7 +10,7 @@ export function SubmitComplaintPage() {
     <div className="space-y-7 animate-fade-in">
       <PageHeader
         title="Submit a New Complaint"
-        subtitle="Provide accurate details and optionally choose one concerned faculty member / sir. Your identity stays completely anonymous."
+        subtitle="Fill in the details below to submit your complaint. You may optionally select a concerned faculty or staff member, and your identity will remain completely anonymous."
       />
 
       <div className="surface-card p-6 sm:p-9 max-w-4xl mx-auto">

@@ -333,7 +333,7 @@ export function ComplaintForm() {
           </div>
         </div>
 
-        {/* Concerned Faculty / Sir (Single Select — Private & Anonymous Delivery) */}
+        {/* Concerned Faculty / Staff (Optional Single Select) */}
         <div className="rounded-2xl border border-[#C7D2FE] bg-gradient-to-br from-[#F5F7FF] to-[#F8F5FF] p-6 space-y-3.5">
           <div className="flex items-start gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white border border-[#C7D2FE] text-[#2563EB] shadow-sm">
@@ -341,11 +341,13 @@ export function ComplaintForm() {
             </div>
             <div>
               <label htmlFor="complaint-faculty" className="label-text mb-0 text-[#111827]">
-                Select Concerned Faculty / Sir (Only One){' '}
+                {form.sector === 'Academic'
+                  ? 'Select Concerned Faculty Member'
+                  : 'Select Concerned Staff Member'}{' '}
                 <span className="text-slate-500 font-medium">(Optional)</span>
               </label>
               <p className="text-[15px] sm:text-[16px] text-[#475569] mt-0.5 leading-relaxed">
-                Optionally pick one faculty member to receive your complaint directly, or leave blank for general routing. Your identity stays completely anonymous.
+                Select a specific {form.sector === 'Academic' ? 'faculty' : 'staff'} member to handle your complaint directly, or leave this blank to send it to the concerned department queue. Your identity stays completely anonymous.
               </p>
             </div>
           </div>
@@ -358,7 +360,9 @@ export function ComplaintForm() {
             }}
             className="input-field bg-white"
           >
-            <option value="">-- Optional: choose one concerned faculty / sir --</option>
+            <option value="">
+              -- Optional: Select a {form.sector === 'Academic' ? 'faculty' : 'staff'} member --
+            </option>
             {filteredFaculty.map((f) => (
               <option key={f.id} value={f.id}>
                 {f.name}
@@ -372,7 +376,9 @@ export function ComplaintForm() {
           )}
           <div className="flex items-center gap-2 text-[15px] font-semibold text-[#3730A3]">
             <ShieldCheck className="h-5 w-5 shrink-0 text-[#2563EB]" />
-            Anonymous submission · Delivered directly to the selected faculty without admin escalation.
+            Anonymous submission · Assigned directly to your chosen{' '}
+            {form.sector === 'Academic' ? 'faculty' : 'staff'} member, or routed to the{' '}
+            {form.sector.toLowerCase()} queue if left blank.
           </div>
         </div>
 
