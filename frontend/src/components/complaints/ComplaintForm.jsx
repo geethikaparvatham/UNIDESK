@@ -32,6 +32,14 @@ const MAX_DESC_CHARS = 1000;
 const MAX_TITLE_CHARS = 120;
 const MAX_FILE_BYTES = 5 * 1024 * 1024; // 5 MB (matches Multer limit)
 
+const formatShortDepartment = (dept) => {
+  if (!dept) return '';
+  if (dept.trim().toLowerCase() === 'computer science & engineering') {
+    return 'CSE';
+  }
+  return dept;
+};
+
 export function ComplaintForm() {
   const { currentUser } = useAuth();
   const { createComplaint, facultyList, settings } = useData();
@@ -354,7 +362,8 @@ export function ComplaintForm() {
             {filteredFaculty.map((f) => (
               <option key={f.id} value={f.id}>
                 {f.name}
-                {f.designation ? ` — ${f.designation}` : ''} ({f.department})
+                {f.designation ? ` — ${f.designation}` : ''}
+                {f.department ? ` (${formatShortDepartment(f.department)})` : ''}
               </option>
             ))}
           </select>
